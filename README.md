@@ -1,15 +1,28 @@
 # Collectif NoFakeMed — Static Website (`nfm.cognidamesh.org`)
 
-Bilingual (French / English) static website for **Collectif NoFakeMed**, generated from clean Markdown content files without third-party trackers, cookies, or CMS runtime dependencies.
+Bilingual (French / English) static website for **Collectif NoFakeMed**, generated from clean Markdown content files without third-party trackers, cookies, or CMS runtime dependencies, and natively accessible to AI agents.
 
 ## Structure
 
 - `content/fr/` — French Markdown sources (home, 23 FakeDex entries + methodology, 9 op-eds & perinatal briefs, news/projects, association bylaws & privacy policy).
 - `content/en/` — 1:1 English Markdown mirror of every page and entry.
-- `src/style.css`, `src/app.js`, `src/assets/` — Static theme, accessible navigation, client-side FakeDex instant filter, and SVG emblems.
-- `build.mjs` — Static site generator (Node.js 22+, `gray-matter`, `marked`) outputting to `dist/`.
-- `scripts/check.mjs` — Automated verification of JS syntax, FR/EN file parity, Markdown hygiene, and zero broken internal links in `dist/`.
+- `agent.md` — Root AI agent orientation guide published at `/agent.md` (and `/agents.md`).
+- `skills/` — Downloadable Agent Skills (`SKILL.md`) for evidence-based FakeMed lookup and debunking:
+  - `skills/nofakemed-fakedex-lookup/SKILL.md`
+  - `skills/nofakemed-debunk/SKILL.md`
+  - `skills/nofakemed-perinatal-check/SKILL.md`
+- `src/style.css`, `src/app.js`, `src/assets/` — Static theme, accessible navigation, FakeDex instant filter, AI prompt copy, optional WebMCP tools, and SVG emblems.
+- `build.mjs` — Static site generator (Node.js 22+, `gray-matter`, `marked`) outputting HTML, raw `<route>index.md`, `/llms.txt`, `/api/fakedex.json`, and `/skills/` to `dist/`.
+- `scripts/check.mjs` — Automated verification of JS syntax, FR/EN parity, Markdown hygiene, AI endpoints, and zero broken internal links in `dist/`.
 - `.github/workflows/pages.yml` — GitHub Actions workflow deploying `dist/` to GitHub Pages.
+
+## AI Agent Entry Points
+
+- `https://nfm.cognidamesh.org/agent.md` (alias `/agents.md`)
+- `https://nfm.cognidamesh.org/llms.txt`
+- `https://nfm.cognidamesh.org/api/fakedex.json`
+- `https://nfm.cognidamesh.org/skills/index.json` and `https://nfm.cognidamesh.org/skills/<name>/SKILL.md`
+- Raw Markdown for any page at `https://nfm.cognidamesh.org/<route>index.md`
 
 ## Commands
 
@@ -22,10 +35,4 @@ npm run preview   # serves dist/ locally on http://localhost:8080
 
 ## Custom Domain (`nfm.cognidamesh.org`)
 
-The build writes `dist/CNAME` with `nfm.cognidamesh.org`.
-To publish live on GitHub Pages:
-
-1. Ensure the GitHub repository Pages settings use **GitHub Actions** (`build_type: workflow`) and custom domain `nfm.cognidamesh.org` (public repository required on GitHub Free plan).
-2. Configure OVH DNS for `cognidamesh.org` with:
-   - `nfm` `CNAME` → `cognidamesh.github.io.`
-3. Once DNS propagates, enforce HTTPS in GitHub Pages settings.
+The build writes `dist/CNAME` with `nfm.cognidamesh.org` and deploys via `.github/workflows/pages.yml` to `https://nfm.cognidamesh.org/`.

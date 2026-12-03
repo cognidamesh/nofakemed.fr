@@ -913,6 +913,113 @@ summary:focus-visible {
   color: #9cb3c9;
 }
 
+/* AI Agent Compass & Skills / Install Prompt */
+.agent-compass {
+  background: var(--surface-tint);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin: 0 0 24px;
+}
+
+.agent-compass .eyebrow {
+  margin-bottom: 6px;
+}
+
+.agent-compass p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-soft);
+}
+
+.agent-compass ul {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+}
+
+.agent-compass a {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.agent-section {
+  margin-top: 34px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px 30px;
+}
+
+.skill-grid {
+  margin-bottom: 24px;
+}
+
+.skill-card {
+  background: var(--bg);
+}
+
+.prompt-panel {
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+}
+
+.prompt-panel h3 {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  margin: 0 0 8px;
+}
+
+.prompt-help {
+  margin: 0 0 14px;
+  font-size: 14.5px;
+  color: var(--ink-soft);
+}
+
+.bootstrap-prompt {
+  margin: 0;
+  padding: 18px 20px;
+  background: var(--ink);
+  color: #edf4fa;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.prompt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.prompt-actions [hidden] {
+  display: none;
+}
+
+.copy-status {
+  min-height: 1.4em;
+  margin: 10px 0 0;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--teal);
+  font-weight: 600;
+}
+
+.prompt-note {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
 /* Responsive */
 @media (max-width: 980px) {
   .hero-grid,
@@ -941,7 +1048,8 @@ summary:focus-visible {
   }
 
   .prose-card,
-  .article-header {
+  .article-header,
+  .agent-section {
     padding: 24px 20px;
   }
 }
@@ -969,7 +1077,9 @@ summary:focus-visible {
   .pager,
   .site-footer,
   .filter-bar,
-  .btn-row {
+  .btn-row,
+  .agent-compass,
+  .agent-section {
     display: none !important;
   }
 

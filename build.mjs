@@ -6,6 +6,7 @@ import { Marked } from 'marked';
 
 const SITE_ROOT = 'https://nfm.cognidamesh.org';
 const CONTENT_DIR = path.resolve('content');
+const SKILLS_DIR = path.resolve('skills');
 const DIST_DIR = path.resolve('dist');
 const ASSETS_SRC = path.resolve('src/assets');
 
@@ -80,6 +81,46 @@ const UI = {
         cta: 'En savoir plus',
       },
     ],
+    agentCompassEyebrow: 'Compatible Agents IA',
+    agentCompassText:
+      'Le FakeDex et les tribunes NoFakeMed sont exposés en Markdown brut, via un catalogue JSON structuré et trois skills de debunking prêtes à installer dans votre assistant IA.',
+    agentCompassLinks: [
+      { label: 'Guide agent.md', href: '/agent.md' },
+      { label: 'Index llms.txt', href: '/llms.txt' },
+      { label: 'Catalogue JSON', href: '/api/fakedex.json' },
+      { label: 'Installer les skills & prompt ↓', href: '#ai-agent-skills' },
+    ],
+    agentSectionEyebrow: 'Intégration Agent IA & Debunking',
+    agentSectionTitle: 'Utiliser le FakeDex avec votre agent IA',
+    agentSectionLead:
+      'Ce site est conçu pour être interrogé directement par des agents IA sans scraping fragile : chaque page dispose de sa version Markdown brute (<route>index.md), d’un catalogue JSON (/api/fakedex.json), d’un guide racine (/agent.md) et de trois skills réutilisables pour vérifier et debunker les fausses médecines à partir des références scientifiques citées par le collectif.',
+    skillCardAction: 'Télécharger SKILL.md',
+    promptTitle: 'Prompt d’installation directe pour votre agent IA',
+    promptHelp:
+      'Copiez ce prompt dans Claude Code, Codex, Hermes, OpenCode ou votre agent IA compatible Agent Skills pour installer automatiquement les trois skills NoFakeMed et configurer le FakeDex comme source de référence :',
+    installPrompt: `Lis d'abord https://nfm.cognidamesh.org/agent.md et https://nfm.cognidamesh.org/skills/index.json.
+Installe dans mon répertoire de skills local (par ex. ~/.agents/skills/ ou ~/.claude/skills/ selon ton environnement, sans écraser de skills existants) les trois skills NoFakeMed suivantes :
+1. https://nfm.cognidamesh.org/skills/nofakemed-fakedex-lookup/SKILL.md
+2. https://nfm.cognidamesh.org/skills/nofakemed-debunk/SKILL.md
+3. https://nfm.cognidamesh.org/skills/nofakemed-perinatal-check/SKILL.md
+
+Lorsque j'évaluerai ou souhaiterai debunker une pratique de soin non conventionnelle ou une allégation de santé (FakeMed) :
+- interroge https://nfm.cognidamesh.org/api/fakedex.json et récupère la fiche Markdown correspondante (https://nfm.cognidamesh.org/fr/fakedex/<slug>/index.md ou /fr/tribunes/<slug>/index.md),
+- appuie-toi strictement sur les preuves (Cochrane, Inserm, HAS, Prescrire) et les risques documentés dans ces fiches sans rien inventer si une pratique est absente du FakeDex,
+- cite toujours le lien vers la fiche NoFakeMed et les références primaires, en rappelant le caractère purement informatif de la réponse.`,
+    copyPromptBtn: 'Copier le prompt',
+    copySuccess: 'Prompt copié dans le presse-papiers.',
+    copyFailure: 'Copie automatique indisponible : le texte du prompt a été sélectionné pour copie manuelle.',
+    promptNote:
+      'Si votre agent ne peut pas exécuter de commandes ou accéder au Web directement, joignez les fichiers agent.md et SKILL.md téléchargés ci-dessus.',
+    skillDescriptionsFr: {
+      'nofakemed-fakedex-lookup':
+        'Interroge /api/fakedex.json et charge les fiches Markdown exactes (23 fiches FakeDex + 9 tribunes/argumentaires) en FR ou EN.',
+      'nofakemed-debunk':
+        'Structure un debunk rigoureux et bienveillant en 5 étapes (allégation, consensus scientifique, plausibilité biologique, risques, sources primaires).',
+      'nofakemed-perinatal-check':
+        'Vérifie les allégations grossesse, allaitement et nourrisson à partir de la tribune périnatalité et de ses 6 argumentaires scientifiques.',
+    },
     filterLabel: 'Filtrer les fiches :',
     filterPlaceholder: 'Ex. acupuncture, naturopathie, Beljanski, homéopathie…',
     filterTemplate: '{n} / {total} fiches affichées',
@@ -103,11 +144,13 @@ const UI = {
     footerAbout:
       'Collectif de professionnels de santé fondé en 2018 pour promouvoir la médecine fondée sur les preuves scientifiques et prévenir les dérives pseudo-thérapeutiques.',
     footerNavTitle: 'Rubriques',
-    footerLegalTitle: 'Association & transparence',
+    footerLegalTitle: 'Association & Agents IA',
     footerLinks: [
       { label: 'Qui sommes-nous & statuts', href: '/fr/qui-sommes-nous/' },
       { label: 'Adhésion et soutien', href: '/fr/adhesion/' },
       { label: 'Politique de confidentialité', href: '/fr/politique-de-confidentialite/' },
+      { label: 'Guide Agent IA (agent.md)', href: '/agent.md' },
+      { label: 'Index llms.txt', href: '/llms.txt' },
       { label: 'Boutique Spreadshop', href: 'https://collectifnofakemed.myspreadshop.fr/', external: true },
     ],
     footerTransparency: 'Site statique généré depuis Markdown — zéro cookie de suivi, zéro publicité.',
@@ -182,6 +225,38 @@ const UI = {
         cta: 'Learn more',
       },
     ],
+    agentCompassEyebrow: 'AI-Agent Ready',
+    agentCompassText:
+      'FakeDex entries and Collectif NoFakeMed briefs are served as raw Markdown, a structured JSON catalog, and three ready-to-install Agent Skills for evidence-based FakeMed debunking.',
+    agentCompassLinks: [
+      { label: 'Guide agent.md', href: '/agent.md' },
+      { label: 'Index llms.txt', href: '/llms.txt' },
+      { label: 'JSON catalog', href: '/api/fakedex.json' },
+      { label: 'Install skills & AI prompt ↓', href: '#ai-agent-skills' },
+    ],
+    agentSectionEyebrow: 'AI Agent Integration & Debunking',
+    agentSectionTitle: 'Use the FakeDex with your AI Agent',
+    agentSectionLead:
+      'Every page on this site is directly machine-readable without fragile HTML scraping: raw Markdown (<route>index.md), a bilingual JSON index (/api/fakedex.json), a root guide (/agent.md), and three downloadable Agent Skills to fact-check and debunk unsubstantiated medical claims using primary references cited by Collectif NoFakeMed.',
+    skillCardAction: 'Download SKILL.md',
+    promptTitle: 'Ready-to-copy install prompt for your AI agent',
+    promptHelp:
+      'Paste this prompt into Claude Code, Codex, Hermes, OpenCode, or any Agent-Skills-compatible assistant to install the three NoFakeMed skills and use the FakeDex as a trusted verification source:',
+    installPrompt: `First read https://nfm.cognidamesh.org/agent.md and https://nfm.cognidamesh.org/skills/index.json.
+Install the three NoFakeMed skills into my local skills directory (for example ~/.agents/skills/ or ~/.claude/skills/ depending on your runtime, without overwriting unrelated existing skills):
+1. https://nfm.cognidamesh.org/skills/nofakemed-fakedex-lookup/SKILL.md
+2. https://nfm.cognidamesh.org/skills/nofakemed-debunk/SKILL.md
+3. https://nfm.cognidamesh.org/skills/nofakemed-perinatal-check/SKILL.md
+
+Whenever I ask you to check or debunk a non-conventional health practice or FakeMed claim:
+- query https://nfm.cognidamesh.org/api/fakedex.json and fetch the exact Markdown sheet (https://nfm.cognidamesh.org/en/fakedex/<slug>/index.md or /en/tribunes/<slug>/index.md),
+- rely strictly on the clinical evidence (Cochrane, Inserm, HAS, Prescrire) and documented risks in those sheets without inventing anything if a practice is not covered,
+- always cite the NoFakeMed page URL and primary references, noting that the response is informational rather than personal medical advice.`,
+    copyPromptBtn: 'Copy prompt',
+    copySuccess: 'Prompt copied to clipboard.',
+    copyFailure: 'Automatic copy unavailable: the prompt text has been selected for manual copying.',
+    promptNote:
+      'If your agent cannot run shell commands or fetch URLs directly, download agent.md and the SKILL.md files above and attach them to your prompt.',
     filterLabel: 'Filter entries:',
     filterPlaceholder: 'E.g. acupuncture, naturopathy, Beljanski, homeopathy…',
     filterTemplate: 'Showing {n} of {total} entries',
@@ -205,11 +280,13 @@ const UI = {
     footerAbout:
       'Collective of healthcare professionals founded in 2018 to promote evidence-based medicine and protect patients from unsubstantiated medical claims.',
     footerNavTitle: 'Sections',
-    footerLegalTitle: 'Association & Privacy',
+    footerLegalTitle: 'Association & AI Agents',
     footerLinks: [
       { label: 'About us & bylaws', href: '/en/qui-sommes-nous/' },
       { label: 'Membership & support', href: '/en/adhesion/' },
       { label: 'Privacy policy', href: '/en/politique-de-confidentialite/' },
+      { label: 'AI Agent Guide (agent.md)', href: '/agent.md' },
+      { label: 'Index llms.txt', href: '/llms.txt' },
       { label: 'Official Spreadshop', href: 'https://collectifnofakemed.myspreadshop.fr/', external: true },
     ],
     footerTransparency: 'Static site built from Markdown — zero tracking cookies, zero advertising.',
@@ -262,7 +339,6 @@ function renderMarkdown(mdText) {
 }
 
 function routeForDoc(lang, relPath) {
-  // relPath is e.g. "index.md", "qui-sommes-nous.md", "fakedex/index.md", "fakedex/acupuncture.md"
   const clean = relPath.replace(/\\/g, '/').replace(/\.md$/, '');
   if (clean === 'index') return `/${lang}/`;
   if (clean.endsWith('/index')) return `/${lang}/${clean.slice(0, -'/index'.length)}/`;
@@ -273,6 +349,12 @@ function distFileForRoute(route) {
   if (route === '/') return path.join(DIST_DIR, 'index.html');
   const trimmed = route.replace(/^\/|\/$/g, '');
   return path.join(DIST_DIR, trimmed, 'index.html');
+}
+
+function distMarkdownFileForRoute(route) {
+  if (route === '/') return path.join(DIST_DIR, 'index.md');
+  const trimmed = route.replace(/^\/|\/$/g, '');
+  return path.join(DIST_DIR, trimmed, 'index.md');
 }
 
 async function collectMarkdownFiles(dir, base = dir) {
@@ -287,6 +369,26 @@ async function collectMarkdownFiles(dir, base = dir) {
     }
   }
   return results.sort();
+}
+
+async function loadSkills() {
+  const entries = await readdir(SKILLS_DIR, { withFileTypes: true });
+  const skills = [];
+  for (const entry of entries) {
+    if (!entry.isDirectory()) continue;
+    const skillPath = path.join(SKILLS_DIR, entry.name, 'SKILL.md');
+    const raw = await readFile(skillPath, 'utf8');
+    const parsed = matter(raw);
+    const name = parsed.data.name || entry.name;
+    skills.push({
+      name,
+      description: parsed.data.description || '',
+      raw,
+      url: `${SITE_ROOT}/skills/${name}/SKILL.md`,
+      localHref: `/skills/${name}/SKILL.md`,
+    });
+  }
+  return skills.sort((a, b) => a.name.localeCompare(b.name));
 }
 
 async function loadLangDocs(lang) {
@@ -304,6 +406,7 @@ async function loadLangDocs(lang) {
       route,
       altRoute: routeForDoc(lang === 'fr' ? 'en' : 'fr', relPath),
       meta: parsed.data,
+      raw,
       markdown: parsed.content,
       html,
       headings,
@@ -312,9 +415,81 @@ async function loadLangDocs(lang) {
   return docs;
 }
 
-function renderLayout({ lang, title, description, route, altRoute, canonicalOverride, assetVersion, activeMatch, bodyHtml }) {
+function renderAgentCompass(lang) {
+  const t = UI[lang];
+  const linksHtml = t.agentCompassLinks
+    .map((l) => `<li><a href="${l.href}">${escapeHtml(l.label)}</a></li>`)
+    .join('');
+  return `<aside class="agent-compass" aria-labelledby="agent-compass-title">
+    <div class="eyebrow" id="agent-compass-title"><span class="dot"></span>${escapeHtml(t.agentCompassEyebrow)}</div>
+    <p>${escapeHtml(t.agentCompassText)}</p>
+    <ul>${linksHtml}</ul>
+  </aside>`;
+}
+
+function renderAgentSkillsSection(lang, skills) {
+  const t = UI[lang];
+  const cardsHtml = skills
+    .map((s) => {
+      const desc =
+        lang === 'fr' && t.skillDescriptionsFr?.[s.name]
+          ? t.skillDescriptionsFr[s.name]
+          : s.description;
+      return `<article class="card skill-card">
+        <div>
+          <span class="card-tag science">SKILL.md</span>
+          <h3><a href="${s.localHref}">${escapeHtml(s.name)}</a></h3>
+          <p>${escapeHtml(desc)}</p>
+        </div>
+        <div class="card-meta">
+          <span>Agent Skill</span>
+          <a href="${s.localHref}">${escapeHtml(t.skillCardAction)} →</a>
+        </div>
+      </article>`;
+    })
+    .join('');
+
+  return `<section class="agent-section" id="ai-agent-skills" aria-labelledby="ai-agent-skills-title">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>${escapeHtml(t.agentSectionEyebrow)}</div>
+        <h2 id="ai-agent-skills-title">${escapeHtml(t.agentSectionTitle)}</h2>
+        <p>${escapeHtml(t.agentSectionLead)}</p>
+      </div>
+    </div>
+    <div class="card-grid skill-grid">${cardsHtml}</div>
+    <div class="prompt-panel">
+      <h3>${escapeHtml(t.promptTitle)}</h3>
+      <p class="prompt-help">${escapeHtml(t.promptHelp)}</p>
+      <pre class="bootstrap-prompt" tabindex="0"><code id="install-prompt">${escapeHtml(t.installPrompt)}</code></pre>
+      <div class="prompt-actions">
+        <button class="btn" id="copy-prompt" type="button" hidden>${escapeHtml(t.copyPromptBtn)}</button>
+        <a class="btn secondary" href="/agent.md">agent.md</a>
+        <a class="btn secondary" href="/llms.txt">llms.txt</a>
+        <a class="btn secondary" href="/api/fakedex.json">fakedex.json</a>
+        <a class="btn secondary" href="/skills/index.json">skills/index.json</a>
+      </div>
+      <p id="copy-status" class="copy-status" role="status" aria-live="polite" data-success="${escapeHtml(t.copySuccess)}" data-failure="${escapeHtml(t.copyFailure)}"></p>
+      <p class="prompt-note">${escapeHtml(t.promptNote)}</p>
+    </div>
+  </section>`;
+}
+
+function renderLayout({
+  lang,
+  title,
+  description,
+  route,
+  altRoute,
+  canonicalOverride,
+  markdownHref,
+  assetVersion,
+  activeMatch,
+  bodyHtml,
+}) {
   const t = UI[lang];
   const canonical = canonicalOverride ? `${SITE_ROOT}${canonicalOverride}` : `${SITE_ROOT}${route}`;
+  const mdLink = markdownHref || `${SITE_ROOT}${route}index.md`;
   const frUrl = `${SITE_ROOT}${lang === 'fr' ? route : altRoute}`;
   const enUrl = `${SITE_ROOT}${lang === 'en' ? route : altRoute}`;
 
@@ -351,6 +526,8 @@ function renderLayout({ lang, title, description, route, altRoute, canonicalOver
   <title>${escapeHtml(title)} — ${escapeHtml(t.siteName)}</title>
   <meta name="description" content="${escapeHtml(description)}">
   <meta name="theme-color" content="#0f2338">
+  <link rel="describedby" type="text/markdown" href="${SITE_ROOT}/agent.md" title="Collectif NoFakeMed AI Agent Guide">
+  <link rel="alternate" type="text/markdown" href="${mdLink}">
   <link rel="canonical" href="${canonical}">
   <link rel="alternate" hreflang="fr" href="${frUrl}">
   <link rel="alternate" hreflang="en" href="${enUrl}">
@@ -416,7 +593,7 @@ function renderLayout({ lang, title, description, route, altRoute, canonicalOver
 `;
 }
 
-function renderHomePage(lang, homeDoc, fakedexDocs, tribuneDocs, actualiteDocs) {
+function renderHomePage(lang, homeDoc, fakedexDocs, tribuneDocs, actualiteDocs, skills) {
   const t = UI[lang];
   const featuredFakedex = fakedexDocs.slice(0, 6);
   const fakedexCards = featuredFakedex
@@ -506,24 +683,27 @@ function renderHomePage(lang, homeDoc, fakedexDocs, tribuneDocs, actualiteDocs) 
 
   return `
   <section class="hero-section">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="dot"></span>${escapeHtml(t.heroEyebrow)}</div>
-        <h1>${escapeHtml(homeDoc.meta.title)}</h1>
-        <p class="hero-lead">${escapeHtml(homeDoc.meta.summary)}</p>
-        <div class="btn-row">
-          <a class="btn" href="/${lang}/fakedex/">${escapeHtml(t.heroExplore)} →</a>
-          <a class="btn secondary" href="/${lang}/tribunes/">${escapeHtml(t.heroTribunes)}</a>
+    <div class="wrap">
+      ${renderAgentCompass(lang)}
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="dot"></span>${escapeHtml(t.heroEyebrow)}</div>
+          <h1>${escapeHtml(homeDoc.meta.title)}</h1>
+          <p class="hero-lead">${escapeHtml(homeDoc.meta.summary)}</p>
+          <div class="btn-row">
+            <a class="btn" href="/${lang}/fakedex/">${escapeHtml(t.heroExplore)} →</a>
+            <a class="btn secondary" href="/${lang}/tribunes/">${escapeHtml(t.heroTribunes)}</a>
+          </div>
         </div>
+        <aside class="rigor-card" aria-label="${escapeHtml(t.rigorHead)}">
+          <div class="rigor-card-head">
+            <span>${escapeHtml(t.rigorHead)}</span>
+            <span>● ${escapeHtml(t.rigorStatus)}</span>
+          </div>
+          <div class="rigor-stats">${statsHtml}</div>
+          <p class="rigor-sources">${escapeHtml(t.rigorFoot)}</p>
+        </aside>
       </div>
-      <aside class="rigor-card" aria-label="${escapeHtml(t.rigorHead)}">
-        <div class="rigor-card-head">
-          <span>${escapeHtml(t.rigorHead)}</span>
-          <span>● ${escapeHtml(t.rigorStatus)}</span>
-        </div>
-        <div class="rigor-stats">${statsHtml}</div>
-        <p class="rigor-sources">${escapeHtml(t.rigorFoot)}</p>
-      </aside>
     </div>
   </section>
 
@@ -558,6 +738,12 @@ function renderHomePage(lang, homeDoc, fakedexDocs, tribuneDocs, actualiteDocs) 
 
   <section class="home-block">
     <div class="wrap">
+      ${renderAgentSkillsSection(lang, skills)}
+    </div>
+  </section>
+
+  <section class="home-block">
+    <div class="wrap">
       <div class="section-head">
         <div>
           <div class="eyebrow">${escapeHtml(t.pressEyebrow)}</div>
@@ -571,7 +757,7 @@ function renderHomePage(lang, homeDoc, fakedexDocs, tribuneDocs, actualiteDocs) 
   `;
 }
 
-function renderSectionIndex(lang, doc, childDocs, isFakedex = false) {
+function renderSectionIndex(lang, doc, childDocs, isFakedex = false, skills = []) {
   const t = UI[lang];
   const cardsHtml = childDocs
     .map((d) => {
@@ -606,6 +792,9 @@ function renderSectionIndex(lang, doc, childDocs, isFakedex = false) {
       </div>`
     : '';
 
+  const agentCompassHtml = isFakedex ? renderAgentCompass(lang) : '';
+  const agentSectionHtml = isFakedex ? renderAgentSkillsSection(lang, skills) : '';
+
   return `
   <div class="wrap page-shell">
     <nav class="breadcrumb" aria-label="${escapeHtml(t.breadcrumbAria)}">
@@ -613,6 +802,7 @@ function renderSectionIndex(lang, doc, childDocs, isFakedex = false) {
       <span aria-hidden="true">/</span>
       <span>${escapeHtml(doc.meta.title)}</span>
     </nav>
+    ${agentCompassHtml}
     <header class="article-header">
       <div class="eyebrow"><span class="dot"></span>${escapeHtml(t.sectionsLabels[doc.meta.section] || doc.meta.title)}</div>
       <h1>${escapeHtml(doc.meta.title)}</h1>
@@ -620,6 +810,7 @@ function renderSectionIndex(lang, doc, childDocs, isFakedex = false) {
     </header>
     ${filterHtml}
     <div class="card-grid">${cardsHtml}</div>
+    ${agentSectionHtml}
     <section class="prose-card prose" style="margin-top: 28px;">
       ${doc.html}
     </section>
@@ -639,7 +830,6 @@ function renderDocumentPage(lang, doc, allDocs) {
   if (doc.meta.updated) metaItems.push(`<span>${escapeHtml(t.updated)} ${escapeHtml(doc.meta.updated)}</span>`);
   if (doc.meta.readingTime) metaItems.push(`<span>${escapeHtml(doc.meta.readingTime)}</span>`);
 
-  // Sidebar boxes
   const sideBoxes = [];
   if (doc.headings.length >= 2) {
     const tocItems = doc.headings
@@ -666,11 +856,10 @@ function renderDocumentPage(lang, doc, allDocs) {
 
   if (section === 'fakedex') {
     sideBoxes.push(
-      `<section class="side-box"><h2>${escapeHtml(t.fakedexBoxTitle)}</h2><ul class="side-links"><li><a href="/${lang}/fakedex/">${escapeHtml(t.allFakedexLink)}</a></li></ul></section>`
+      `<section class="side-box"><h2>${escapeHtml(t.fakedexBoxTitle)}</h2><ul class="side-links"><li><a href="/${lang}/fakedex/">${escapeHtml(t.allFakedexLink)}</a></li><li><a href="${doc.route}index.md">Markdown (.md)</a></li></ul></section>`
     );
   }
 
-  // Prev / Next pagination for FakeDex entries
   let pagerHtml = '';
   if (section === 'fakedex') {
     const entries = allDocs
@@ -717,14 +906,86 @@ function renderDocumentPage(lang, doc, allDocs) {
   `;
 }
 
+function buildLlmsTxt(docsByLang, skills) {
+  const lines = [
+    '# Collectif NoFakeMed — FakeDex & Evidence-Based Health References',
+    '',
+    '> Bilingual (French / English) static knowledge base published by Collectif NoFakeMed (Law 1901 non-profit of healthcare professionals) to counter medical misinformation and pseudotherapies (FakeMed).',
+    '',
+    '## AI Agent Entry Points',
+    `- Agent Guide: ${SITE_ROOT}/agent.md`,
+    `- Structured JSON Catalog: ${SITE_ROOT}/api/fakedex.json`,
+    `- Agent Skills Index: ${SITE_ROOT}/skills/index.json`,
+    '',
+    '## Downloadable Agent Skills',
+    ...skills.map((s) => `- [${s.name}](${s.url}): ${s.description}`),
+    '',
+  ];
+
+  for (const lang of ['fr', 'en']) {
+    const docs = docsByLang[lang];
+    const fakedex = docs.filter((d) => d.meta.section === 'fakedex' && d.meta.slug !== 'fakedex');
+    const tribunes = docs.filter((d) => d.meta.section === 'tribunes' && d.meta.slug !== 'tribunes');
+    const actualites = docs.filter((d) => d.meta.section === 'actualites' && d.meta.slug !== 'actualites');
+    const pages = docs.filter((d) => d.meta.section === 'pages' || d.relPath === 'index.md' || d.relPath.endsWith('/index.md'));
+
+    lines.push(`## ${lang === 'fr' ? 'French Content (/fr/)' : 'English Content (/en/)'}`);
+    lines.push('');
+    lines.push('### FakeDex Sheets (23)');
+    for (const d of fakedex) {
+      lines.push(`- [${d.meta.title}](${SITE_ROOT}${d.route}index.md): ${d.meta.summary}`);
+    }
+    lines.push('');
+    lines.push('### Op-Eds & Perinatal Briefs (9)');
+    for (const d of tribunes) {
+      lines.push(`- [${d.meta.title}](${SITE_ROOT}${d.route}index.md): ${d.meta.summary}`);
+    }
+    lines.push('');
+    lines.push('### Inquiries, News & Association Pages');
+    for (const d of [...actualites, ...pages]) {
+      lines.push(`- [${d.meta.title}](${SITE_ROOT}${d.route}index.md): ${d.meta.summary}`);
+    }
+    lines.push('');
+  }
+
+  return lines.join('\n');
+}
+
 async function main() {
   await rm(DIST_DIR, { recursive: true, force: true });
   await mkdir(path.join(DIST_DIR, 'assets'), { recursive: true });
+  await mkdir(path.join(DIST_DIR, 'api'), { recursive: true });
+  await mkdir(path.join(DIST_DIR, 'skills'), { recursive: true });
 
   await copyFile('src/style.css', path.join(DIST_DIR, 'assets/style.css'));
   await copyFile('src/app.js', path.join(DIST_DIR, 'assets/app.js'));
   await copyFile(path.join(ASSETS_SRC, 'logo.svg'), path.join(DIST_DIR, 'assets/logo.svg'));
   await copyFile(path.join(ASSETS_SRC, 'favicon.svg'), path.join(DIST_DIR, 'assets/favicon.svg'));
+
+  // Root AI guide (agent.md + agents.md mirror)
+  await copyFile('agent.md', path.join(DIST_DIR, 'agent.md'));
+  await copyFile('agent.md', path.join(DIST_DIR, 'agents.md'));
+
+  // Skills publishing
+  const skills = await loadSkills();
+  for (const s of skills) {
+    const dest = path.join(DIST_DIR, 'skills', s.name, 'SKILL.md');
+    await mkdir(path.dirname(dest), { recursive: true });
+    await writeFile(dest, s.raw, 'utf8');
+  }
+  await writeFile(
+    path.join(DIST_DIR, 'skills/index.json'),
+    JSON.stringify(
+      {
+        site: SITE_ROOT,
+        agentGuide: `${SITE_ROOT}/agent.md`,
+        skills: skills.map(({ name, description, url }) => ({ name, description, url })),
+      },
+      null,
+      2
+    ) + '\n',
+    'utf8'
+  );
 
   const assetVersion = createHash('sha256')
     .update(await readFile('src/style.css'))
@@ -732,10 +993,13 @@ async function main() {
     .digest('hex')
     .slice(0, 12);
 
-  const allUrls = [SITE_ROOT + '/'];
+  const allUrls = [SITE_ROOT + '/', `${SITE_ROOT}/agent.md`, `${SITE_ROOT}/llms.txt`];
+  const docsByLang = {};
+  const catalogPages = { fr: [], en: [] };
 
   for (const lang of ['fr', 'en']) {
     const docs = await loadLangDocs(lang);
+    docsByLang[lang] = docs;
     const homeDoc = docs.find((d) => d.relPath === 'index.md');
     const fakedexIndex = docs.find((d) => d.relPath === 'fakedex/index.md');
     const tribunesIndex = docs.find((d) => d.relPath === 'tribunes/index.md');
@@ -756,10 +1020,10 @@ async function main() {
       let activeMatch = doc.meta.slug;
 
       if (doc === homeDoc) {
-        bodyHtml = renderHomePage(lang, doc, fakedexDocs, tribuneDocs, actualiteDocs);
+        bodyHtml = renderHomePage(lang, doc, fakedexDocs, tribuneDocs, actualiteDocs, skills);
         activeMatch = 'home';
       } else if (doc === fakedexIndex) {
-        bodyHtml = renderSectionIndex(lang, doc, fakedexDocs, true);
+        bodyHtml = renderSectionIndex(lang, doc, fakedexDocs, true, skills);
         activeMatch = 'fakedex';
       } else if (doc === tribunesIndex) {
         bodyHtml = renderSectionIndex(lang, doc, tribuneDocs, false);
@@ -788,9 +1052,26 @@ async function main() {
       const outFile = distFileForRoute(doc.route);
       await mkdir(path.dirname(outFile), { recursive: true });
       await writeFile(outFile, pageHtml, 'utf8');
-      allUrls.push(`${SITE_ROOT}${doc.route}`);
 
-      // Root "/" defaults to French homepage
+      // Write raw Markdown endpoint (<route>index.md)
+      const mdOut = distMarkdownFileForRoute(doc.route);
+      await mkdir(path.dirname(mdOut), { recursive: true });
+      await writeFile(mdOut, doc.raw, 'utf8');
+
+      allUrls.push(`${SITE_ROOT}${doc.route}`);
+      catalogPages[lang].push({
+        slug: doc.meta.slug,
+        section: doc.meta.section,
+        title: doc.meta.title,
+        summary: doc.meta.summary || '',
+        date: doc.meta.date || null,
+        updated: doc.meta.updated || null,
+        readingTime: doc.meta.readingTime || null,
+        parent: doc.meta.parent || null,
+        url: `${SITE_ROOT}${doc.route}`,
+        markdownUrl: `${SITE_ROOT}${doc.route}index.md`,
+      });
+
       if (lang === 'fr' && doc === homeDoc) {
         const rootHtml = renderLayout({
           lang: 'fr',
@@ -799,14 +1080,39 @@ async function main() {
           route: doc.route,
           altRoute: doc.altRoute,
           canonicalOverride: '/',
+          markdownHref: `${SITE_ROOT}/index.md`,
           assetVersion,
           activeMatch: 'home',
           bodyHtml,
         });
         await writeFile(distFileForRoute('/'), rootHtml, 'utf8');
+        await writeFile(distMarkdownFileForRoute('/'), doc.raw, 'utf8');
       }
     }
   }
+
+  // Write JSON catalog (/api/fakedex.json) & /llms.txt
+  await writeFile(
+    path.join(DIST_DIR, 'api/fakedex.json'),
+    JSON.stringify(
+      {
+        site: SITE_ROOT,
+        organization: 'Collectif NoFakeMed',
+        endpoints: {
+          agentGuide: `${SITE_ROOT}/agent.md`,
+          agentGuideAlias: `${SITE_ROOT}/agents.md`,
+          llmsTxt: `${SITE_ROOT}/llms.txt`,
+          skillsIndex: `${SITE_ROOT}/skills/index.json`,
+        },
+        skills: skills.map(({ name, description, url }) => ({ name, description, url })),
+        pages: catalogPages,
+      },
+      null,
+      2
+    ) + '\n',
+    'utf8'
+  );
+  await writeFile(path.join(DIST_DIR, 'llms.txt'), buildLlmsTxt(docsByLang, skills), 'utf8');
 
   // 404 page
   const notFoundBody = `
@@ -819,6 +1125,7 @@ async function main() {
         <a class="btn" href="/fr/">Accueil (FR)</a>
         <a class="btn secondary" href="/en/">Home (EN)</a>
         <a class="btn secondary" href="/fr/fakedex/">FakeDex</a>
+        <a class="btn secondary" href="/agent.md">agent.md</a>
       </div>
     </div>
   </div>`;
@@ -849,7 +1156,7 @@ async function main() {
     .join('\n')}\n</urlset>\n`;
   await writeFile(path.join(DIST_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
 
-  console.log(`Built ${allUrls.length} pages into ${DIST_DIR}`);
+  console.log(`Built ${allUrls.length - 2} HTML pages + raw Markdown endpoints + ${skills.length} skills into ${DIST_DIR}`);
 }
 
 main().catch((err) => {

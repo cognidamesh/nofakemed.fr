@@ -1,4 +1,4 @@
-// Progressive enhancement for navigation drawer, FakeDex filter, and active TOC item.
+// Progressive enhancement: nav drawer, FakeDex filter, active TOC, prompt copy, and optional WebMCP tools.
 
 const toggle = document.getElementById('nav-toggle');
 const drawer = document.getElementById('mobile-drawer');
@@ -55,6 +55,33 @@ if (filterInput && cards.length > 0) {
   updateFilter();
 }
 
+// Copy-to-clipboard for AI agent skill installation prompt
+const copyButton = document.getElementById('copy-prompt');
+const promptCode = document.getElementById('install-prompt');
+const copyStatus = document.getElementById('copy-status');
+
+if (copyButton && promptCode) {
+  copyButton.hidden = false;
+  copyButton.addEventListener('click', async () => {
+    const text = promptCode.textContent || '';
+    const successMsg = copyStatus?.dataset.success || 'Prompt copied.';
+    const failureMsg = copyStatus?.dataset.failure || 'Copy unavailable; text selected.';
+    try {
+      await navigator.clipboard.writeText(text);
+      if (copyStatus) copyStatus.textContent = successMsg;
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(promptCode);
+      const selection = window.getSelection();
+      if (selection) {
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }
+      if (copyStatus) copyStatus.textContent = failureMsg;
+    }
+  });
+}
+
 // Subtle active section highlight in sidebar table of contents
 const tocLinks = Array.from(document.querySelectorAll('.toc-list a[href^="#"]'));
 if (tocLinks.length > 1 && 'IntersectionObserver' in window) {
@@ -79,4 +106,67 @@ if (tocLinks.length > 1 && 'IntersectionObserver' in window) {
   );
 
   for (const target of map.keys()) observer.observe(target);
+}
+
+// Optional WebMCP tool registration when supported by browser agent harness
+if (typeof navigator !== 'undefined' && navigator.modelContext && typeof navigator.modelContext.registerTool === 'function') {
+  let cachedCatalog = null;
+  const getCatalog = async () => {
+    if (!cachedCatalog) {
+      const res = await fetch('/api/fakedex.json');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      cachedCatalog = await res.json();
+    }
+    return cachedCatalog;
+  };
+  const wrapTool = (data) => ({
+    ...data,
+    content: [{ type: 'text', text: JSON.stringify(data, null, 2) }],
+  });
+
+  navigator.modelContext.registerTool({
+    name: 'search_fakedex',
+    description: 'Search Collectif NoFakeMed FakeDex sheets and op-eds in French or English.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        query: { type: 'string', description: 'Practice name, keyword, or slug' },
+        language: { type: 'string', enum: ['fr', 'en'] },
+      },
+    },
+    async execute({ query = '', language } = {}) {
+      const catalog = await getCatalog();
+      const lang = language === 'en' || language === 'fr' ? language : (document.documentElement.lang === 'en' ? 'en' : 'fr');
+      const q = String(query).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      const pages = catalog.pages[lang].filter((p) => {
+        if (!q) return p.section === 'fakedex' || p.section === 'tribunes';
+        const hay = `${p.slug} ${p.title} ${p.summary}`.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        return hay.includes(q);
+      });
+      return wrapTool({ language: lang, count: pages.length, results: pages });
+    },
+  });
+
+  navigator.modelContext.registerTool({
+    name: 'list_nofakemed_skills',
+    description: 'List downloadable Collectif NoFakeMed Agent Skills and machine-readable entry points.',
+    inputSchema: { type: 'object', properties: {} },
+    async execute() {
+      const catalog = await getCatalog();
+      return wrapTool({ endpoints: catalog.endpoints, skills: catalog.skills });
+    },
+  });
+
+  navigator.modelContext.registerTool({
+    name: 'get_install_prompt',
+    description: 'Return the ready-to-use AI agent installation prompt for NoFakeMed skills.',
+    inputSchema: { type: 'object', properties: {} },
+    async execute() {
+      return wrapTool({
+        language: document.documentElement.lang || 'fr',
+        agentGuideUrl: `${location.origin}/agent.md`,
+        prompt: promptCode ? promptCode.textContent : '',
+      });
+    },
+  });
 }
